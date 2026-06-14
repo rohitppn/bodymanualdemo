@@ -8,7 +8,9 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const nextConfig = {
   output: "export", // static HTML/CSS/JS into ./out — no server needed
   trailingSlash: true, // /about -> /about/index.html, which Pages serves cleanly
-  images: { unoptimized: true }, // no image-optimization server on Pages
+  // Custom loader prepends basePath to image URLs (next/image otherwise drops
+  // it for unoptimized/static-export images, breaking them on Pages).
+  images: { loader: "custom", loaderFile: "./image-loader.ts" },
   basePath,
   assetPrefix: basePath || undefined,
 };
